@@ -9,7 +9,6 @@ from src.utils import load_weather_csv, ensure_dirs
 
 ensure_dirs([MODEL_DIR])
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
 def predict_next(path="data/weather.csv"):
     df = load_weather_csv(path)
 
@@ -25,7 +24,7 @@ def predict_next(path="data/weather.csv"):
 
     # ensure date parsing
     if "date" in df.columns:
-        df["date"] = pd.to_datetime(df["date"])
+        df['date'] = pd.to_datetime(df['date'], format='%Y-%m-%d')
 
     # recreate the same feature engineering used in training (lags, roll, season)
     df = df.copy()

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Forecast Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌤 Weather Forecast Dashboard 🌤</h1>
+        <!-- replace relevant section of templates/index.html with this -->
+<form method="post" class="controls">
+  <label for="days">Forecast days (N):</label>
+  <input type="number" id="days" name="days" min="1" max="30" value="{{ days or 7 }}">
+  <label for="select_day">Show day:</label>
+  <select id="select_day" name="select_day">
+    {% for i in range(1, (days or 7) + 1) %}
+      <option value="{{ i }}" {% if selected_day == i %}selected{% endif %}>Day +{{ i }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Run Forecast</button>
+</form>
+
+{% if pred %}
+<section class="forecast">
+  <h2>Forecast — Day +{{ selected_day }}</h2>
+
+  <div class="single-card">
+    <div class="card">
+      <div class="day">Day +{{ selected_day }}</div>
+      <div class="temp">{{ pred[0] }} °C</div>
+    </div>
+  </div>
+  {% if plot_path %}
+  <img src="{{ url_for('static', filename=plot_path) }}" alt="Forecast plot">
+{% endif %}
+</section>
+{% endif %}
+</body>
+</html>
